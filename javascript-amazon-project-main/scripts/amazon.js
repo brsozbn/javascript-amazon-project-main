@@ -85,7 +85,7 @@ products.forEach((product) => {
           Added
         </div>
 
-        <button class="add-to-cart-button button-primary">
+        <button class="add-to-cart-button button-primary js-add-to-cart" data-product-id="${product.id}">
           Add to Cart
         </button>
     </div>
@@ -93,3 +93,54 @@ products.forEach((product) => {
 });
 
 document.querySelector(".js-products-grid").innerHTML = productsHTML;
+
+/* Buradaki mantık önce tüm butonları seçtik (döndük) sonrasında butonlara tıkladığımızda bir fonksiyon çalıştıracağımızı söyledik fonksiyonun amacı sepete ürünleri eklemek sayfada gördüğümüz ürünleri cart.js in içindeki cart değişkenine dizisine eklemek fakat sepete eklerken Add to Cart html etiketine data-product-name data özelliğini ekledik hangi ürüne tıkladığımızı bilelim diye tıkladğımızda bize product.name i vericek sonrasında eklerken bir sorun çıktı sorun aynı üründen iki tane eklediğimizde bunları ayrı ayrı ürün olarak eklemesiydi bunun içinde cart ın içindeki itemleri döndük eğer bu ürün sepetimizin içinde varsa yani ürünün adı ile sepetin içindeki ürünün adı eşleşiyorsa sepetin içindeki ürünü matchingItem eşleşen ürün isimli değişkenimize kaydettik daha sonra eşleşen ürün true ise sadece sayısını arttırdık eğer eşleşen ürün yoksa bu ürünü sepetimize baştan ekledik. BURADA ÜRÜN İSMİNİ KULLANMANIN ÇOKTA MANTIKLI OLMADIĞINI ANLAYACAĞIZ ÇÜNKÜ AYNI İSİMDE İKİ FARKLI ÜRÜN OLABİLİR BU YÜZDEN İD YANİ ÜRÜNÜN KİMLİĞİ GİBİ EŞSİZ BİR STRİNG DEĞERİNİ KULLANACAĞIZ.*/
+/*document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+  button.addEventListener("click", () => {
+    const productName = button.dataset.productName;
+
+    let matchingItem;
+
+    cart.forEach((item) => {
+      if (productName === item.productName) {
+        matchingItem = item;
+      }
+    });
+
+    if (matchingItem) {
+      matchingItem.quantity++;
+    } else {
+      cart.push({
+        productName: productName,
+        quantity: 1,
+      });
+    }
+
+    console.log(cart);
+  });
+});*/
+
+// Burada Name değerlerini Id ile güncelliyoruz. Güncellemeye önce html data-product-name ile başlıyoruz sonra javascript i güncelliyoruz. Aynı isimli iki ürün olabilir ama Aynı id li iki ürün olamaz. Id ler eşsizdir.
+document.querySelectorAll(".js-add-to-cart").forEach((button) => {
+  button.addEventListener("click", () => {
+    const productId = button.dataset.productId;
+    let matchingItem;
+
+    cart.forEach((item) => {
+      if (productId === item.productId) {
+        matchingItem = item;
+      }
+    });
+
+    if (matchingItem) {
+      matchingItem.quantity++;
+    } else {
+      cart.push({
+        productId: productId,
+        quantity: 1,
+      });
+    }
+
+    console.log(cart);
+  });
+});
