@@ -58,7 +58,7 @@
 
     <div class="main">
       <div class="products-grid js-products-grid">
-        <!-- Burada tek tek html elementi kullanmak yerine javascriptin içine datayı kaydettik sonra o datayı for each ile tek tek döndük sonra tek bir divin içine o verileri yerleştirdik en son js sınıfını verdikten sonra dom ile sayfaya bastık. -->
+        <!-- Burada tek tek html elementi kullanmak yerine javascriptin içine datayı kaydettik sonra o datayı for each ile tek tek döndük sonra tek bir divin içine o verileri yerleştirdik en son js sınıfını verdikten sonra dom ile sayfaya bastık. Bu sayede eğer yeni bir ürün eklemek istersek dataya bir obje daha eklememiz yeterli sürekli html elementi eklemeyeceğiz bu sayede daha fazla kodla uğraşmıyoruz (HTML de çok fazla kod var her ürün için html etiketi kullanacağımızı düşünürsek.) -->
         <!-- <div class="product-container">
           <div class="product-image-container">
             <img
@@ -202,6 +202,8 @@
       </div>
     </div>
 
+    <!-- en başta products.js i yüklediğimizde ardından gelen amazon.js products.js deki kodları görüyor ve çalışıyor. Burada scriptlerin sırası önemli önce products datası gelmeli sonra bu data gridlere döndürülmeli. -->
+    <script src="./data/products.js"></script>
     <script src="./scripts/amazon.js"></script>
   </body>
 </html>
