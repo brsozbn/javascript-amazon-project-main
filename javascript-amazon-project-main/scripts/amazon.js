@@ -141,6 +141,13 @@ document.querySelectorAll(".js-add-to-cart").forEach((button) => {
       });
     }
 
-    console.log(cart);
+    // Burada ana sayfamızda yer alan sepetteki ürünlerin sayısını güncelledik önce sepetin içindeki ürün sayısını hesapladık sonra dom ile javascriptin içinden html tarafındaki class yardımı ile elementin içinden sayfaya bastık.
+    let cartQuantity = 0;
+
+    cart.forEach((item) => {
+      cartQuantity += item.quantity;
+    });
+
+    document.querySelector(".js-cart-quantity").innerHTML = cartQuantity;
   });
 });
