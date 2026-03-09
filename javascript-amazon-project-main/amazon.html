@@ -66,8 +66,8 @@
     <script src="./data/products.js"></script>
     <script src="./scripts/amazon.js"></script> -->
 
-    <!-- Burada artık sıranında bir önemi yok ve isim çakışmalarının önüne geçildi. Kısacası her dosyada sadece o dosya ile ilgili kodları tutmaya çalışıyoruz ki düzenli olsun type = "module" özellği başka dosyalardan değişkenler almamıza izin verir. Ayrıca kendi dosyamız başka dosyadaki kodlara ulaşamaz biz yolunu göstermezsek. Diğer dosyalara gittiğimizde export özelliği ile hangi değişkenleri kullanmak istediğimizi seçeriz. import ile hangi değişkenleri bu dosyanın içine almak isteidğimizi söyleriz. Modüller dosyada en üstte yer almalı ve modüllerin çalışması için live server kullanılmalı aksi takdirde çalışmaz. Sadece aldığımız dışarıdan değişken istediğimiz dosyaya module veririz.-->
-    <script src="./data/products.js"></script>
+    <!-- Burada artık sıranında bir önemi yok ve isim çakışmalarının önüne geçildi. Kısacası her dosyada sadece o dosya ile ilgili kodları tutmaya çalışıyoruz ki düzenli olsun type = "module" özellği başka dosyalardan değişkenler almamıza izin verir. Ayrıca kendi dosyamız başka dosyadaki kodlara ulaşamaz biz yolunu göstermezsek. Diğer dosyalara gittiğimizde export özelliği ile hangi değişkenleri kullanmak istediğimizi seçeriz. import ile hangi değişkenleri bu dosyanın içine almak isteidğimizi söyleriz. Modüller dosyada en üstte yer almalı ve modüllerin çalışması için live server kullanılmalı aksi takdirde çalışmaz. Script tüm dosyayının içindeki kodları çalıştırır eğer sadece değişkenlere ihtiyacımız varsa bu gereksizdir o yüzden module attributunu kullanırız.-->
+    <script type="module" src="./data/products.js"></script>
     <script type="module" src="./scripts/amazon.js"></script>
   </body>
 </html>

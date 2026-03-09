@@ -1,4 +1,5 @@
 import { cart } from "../data/cart.js";
+import { products } from "../data/products.js";
 // eğer bu dosyada cart diye bir değişken oluşturursak bu dosyadaki cart ı çalıştıracak fakat bununda önüne geçmek için import cart ın yanına as anahtar kelimesini kullanarak ona takma bir isim verebiliriz böylece isim çakışmasının önüne geçmiş oluruz.
 
 let productsHTML = "";
