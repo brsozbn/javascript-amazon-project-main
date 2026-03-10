@@ -1,4 +1,14 @@
-export const cart = [];
+// id lerden products.js in içinden ürünleri aratabiliriz başka özellikleri kaydetmiyoruz yani id yi kullanarak diğer tüm özelliklerini bulabiliriz bu yönteme Normalizing the data denir. Anlamadıysan 13:03:00 itibaren izle.
+export const cart = [
+  {
+    productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
+    quantity: 2,
+  },
+  {
+    productId: "15b6fc6f-327a-4ec4-896f-486349e85a3d",
+    quantity: 1,
+  },
+];
 
 export function addToCart(productId) {
   let matchingItem;
@@ -13,6 +23,7 @@ export function addToCart(productId) {
     matchingItem.quantity++;
   } else {
     cart.push({
+      //Burada her objemizin bir id si ve bir sayısı olucak şekile ayarladık o yüzden cart ın içindede aynı özellikleri kullanacağız.
       productId: productId,
       quantity: 1,
     });
