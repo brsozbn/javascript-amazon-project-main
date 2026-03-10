@@ -1,5 +1,6 @@
 // id lerden products.js in içinden ürünleri aratabiliriz başka özellikleri kaydetmiyoruz yani id yi kullanarak diğer tüm özelliklerini bulabiliriz bu yönteme Normalizing the data denir. Anlamadıysan 13:03:00 itibaren izle.
-export let cart = [
+// JSON.parse stringten diziye geri döndürür cart değişkenini ve eğer localstroge silinirse bize null değerini verir bu yüzden varsayılan bir değer almak istiyoruz || operatörünü kullanıyoruz.
+export let cart = JSON.parse(localStorage.getItem("cart")) || [
   {
     productId: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
     quantity: 2,
@@ -9,6 +10,10 @@ export let cart = [
     quantity: 1,
   },
 ];
+
+function saveToStorage() {
+  localStorage.setItem("cart", JSON.stringify(cart)); //localstorage stringlerle çalıştığı için önce kaydetmek istediğimiz değişkene bir isim yazıyoruz sonra kaydetmek istediğimiz değişkeni stringe çeviriyoruz. Bu sayede her değişikliğimiz tarayıcıya kaydedilecek çünkü değişkenler geçicidir f5 attığımızda sıfırlanır eski değerine döner.
+}
 
 export function addToCart(productId) {
   let matchingItem;
@@ -28,6 +33,8 @@ export function addToCart(productId) {
       quantity: 1,
     });
   }
+
+  saveToStorage();
 }
 
 export function removeFromCart(productId) {
@@ -40,4 +47,6 @@ export function removeFromCart(productId) {
   });
 
   cart = newCart;
+
+  saveToStorage();
 }
