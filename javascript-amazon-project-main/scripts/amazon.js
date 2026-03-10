@@ -3,6 +3,8 @@ import { cart, addToCart } from "../data/cart.js";
 import { products } from "../data/products.js";
 // eğer bu dosyada cart diye bir değişken oluşturursak bu dosyadaki cart ı çalıştıracak fakat bununda önüne geçmek için import cart ın yanına as anahtar kelimesini kullanarak ona takma bir isim verebiliriz böylece isim çakışmasının önüne geçmiş oluruz.
 
+import { formatCurrency } from "./utils/money.js";
+
 // programlamada en iyi uygulama birden fazla iş yapan kodumuz varsa bunları küçük fonksiyonlara ayırmaktır kod bu sayede daha kolay okunabilir hale gelir kolay okunabilir demek kodun kalabalığından kurtulup sadece mantığını anlayacak halde bırakmak demek. (Sepete ekle - sepet miktarını hesapla - HTML i güncelle)
 let productsHTML = "";
 
@@ -25,7 +27,7 @@ products.forEach((product) => {
         </div>
 
         <div class="product-price">
-          $${(product.priceCents / 100).toFixed(2)}
+          $${formatCurrency(product.priceCents)}
         </div>
 
         <div class="product-quantity-container">
