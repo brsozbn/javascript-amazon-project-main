@@ -1,11 +1,7 @@
-// import * as cartModule from "../data/cart.js" böyle bir yazımıda vardır cart js deki bütün değişkenleri cartmodule nesnesine aktarır biz özelliklerine öyle erişiriz cartModule ismini biz verdik.
 import { cart, addToCart } from "../data/cart.js";
 import { products } from "../data/products.js";
-// eğer bu dosyada cart diye bir değişken oluşturursak bu dosyadaki cart ı çalıştıracak fakat bununda önüne geçmek için import cart ın yanına as anahtar kelimesini kullanarak ona takma bir isim verebiliriz böylece isim çakışmasının önüne geçmiş oluruz.
-
 import { formatCurrency } from "./utils/money.js";
 
-// programlamada en iyi uygulama birden fazla iş yapan kodumuz varsa bunları küçük fonksiyonlara ayırmaktır kod bu sayede daha kolay okunabilir hale gelir kolay okunabilir demek kodun kalabalığından kurtulup sadece mantığını anlayacak halde bırakmak demek. (Sepete ekle - sepet miktarını hesapla - HTML i güncelle)
 let productsHTML = "";
 
 products.forEach((product) => {
@@ -61,7 +57,6 @@ products.forEach((product) => {
 
 document.querySelector(".js-products-grid").innerHTML = productsHTML;
 
-// güncelleme işlemlerini genellikle ana dosyada tutarız bu bir şeyi yönetmekten ziyade (sepeti) onu güncellemekle alakalıdır.
 function updateCartQuantity() {
   let cartQuantity = 0;
 

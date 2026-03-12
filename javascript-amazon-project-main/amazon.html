@@ -60,14 +60,6 @@
       <div class="products-grid js-products-grid"></div>
     </div>
 
-    <!-- Artık modüllere geçiyoruz kodu daha rahat organize etmek için böyle scriptleri birleştirerek içindeki kodlar sırasıyla büyük bir dosyada birleştiriliyor sonra çalıştırılıyor gibi davranır Buradaki sıkıntı aşağıdaki scriplerle bağlı bir dosyanın içinde kullandığımız bir değişkenin adıyla başka bir değişken oluşturamayız isimler çakıştığı için hata alırız Bu sorunu modüllerle çözeceğiz
-    <script src="./data/cart.js"></script>
-    en başta products.js i yüklediğimizde ardından gelen amazon.js products.js deki kodları görüyor ve çalışıyor. Burada scriptlerin sırası önemli önce products datası gelmeli sonra bu data gridlere döndürülmeli.
-    <script src="./data/products.js"></script>
-    <script src="./scripts/amazon.js"></script> -->
-
-    <!-- Burada artık sıranında bir önemi yok ve isim çakışmalarının önüne geçildi. Kısacası her dosyada sadece o dosya ile ilgili kodları tutmaya çalışıyoruz ki düzenli olsun type = "module" özellği başka dosyalardan değişkenler almamıza izin verir. Ayrıca kendi dosyamız başka dosyadaki kodlara ulaşamaz biz yolunu göstermezsek. Diğer dosyalara gittiğimizde export özelliği ile hangi değişkenleri kullanmak istediğimizi seçeriz. import ile hangi değişkenleri bu dosyanın içine almak isteidğimizi söyleriz. Modüller dosyada en üstte yer almalı ve modüllerin çalışması için live server kullanılmalı aksi takdirde çalışmaz. Script tüm dosyayının içindeki kodları çalıştırır eğer sadece değişkenlere ihtiyacımız varsa bu gereksizdir o yüzden module attributunu kullanırız. module u sadece dışarıdan değişken importlayacağımız dosyaya uygulamamız yeterli değişkenlerin hepsi burada duracak zaten. 12:42:00 burası tekrar dinlenmeli.-->
-    <!-- Bu script dosyasıda silinmemeli çünkü hala bir script dosyasına ihtiyacımız var. Bu dosyaya Entry point denir. -->
     <script type="module" src="./scripts/amazon.js"></script>
   </body>
 </html>
